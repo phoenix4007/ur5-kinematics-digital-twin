@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version='1.6'>
+  <world name='default'>
+    <light name='sun' type='directional'>
+      <cast_shadows>1</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <scene>
+      <ambient>0.4 0.4 0.4 1</ambient>
+      <background>0.7 0.7 0.7 1</background>
+      <shadows>1</shadows>
+    </scene>
+
+    <model name='ground_plane'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.6 0.6 0.6 1</ambient>
+            <diffuse>0.6 0.6 0.6 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Table -->
+    <model name='table'>
+      <static>1</static>
+      <link name='link'>
+        <!-- Table top -->
+        <visual name='top_visual'>
+          <geometry>
+            <box>
+              <size>1.2 0.8 0.05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.6 0.4 0.2 1</ambient>
+            <diffuse>0.7 0.5 0.3 1</diffuse>
+          </material>
+          <pose>0 0 0.75 0 0 0</pose>
+        </visual>
+        <collision name='top_collision'>
+          <geometry>
+            <box>
+              <size>1.2 0.8 0.05</size>
+            </box>
+          </geometry>
+          <pose>0 0 0.75 0 0 0</pose>
+        </collision>
+        <!-- Four legs -->
+        <visual name='leg1_visual'>
+          <geometry><box><size>0.05 0.05 0.75</size></box></geometry>
+          <pose>0.55 0.35 0.375 0 0 0</pose>
+        </visual>
+        <visual name='leg2_visual'>
+          <geometry><box><size>0.05 0.05 0.75</size></box></geometry>
+          <pose>0.55 -0.35 0.375 0 0 0</pose>
+        </visual>
+        <visual name='leg3_visual'>
+          <geometry><box><size>0.05 0.05 0.75</size></box></geometry>
+          <pose>-0.55 0.35 0.375 0 0 0</pose>
+        </visual>
+        <visual name='leg4_visual'>
+          <geometry><box><size>0.05 0.05 0.75</size></box></geometry>
+          <pose>-0.55 -0.35 0.375 0 0 0</pose>
+        </visual>
+      </link>
+      <!-- Rotate 90deg around Z and offset from stand -->
+      <pose>1.1 0 0 0 0 1.5708</pose>
+    </model>
+
+    <!-- Overhead camera for digital twin perception -->
+    <model name='overhead_camera'>
+      <static>1</static>
+      <pose>1.1 0 2.0 0 -1.5708 0</pose>
+      <link name='link'>
+        <sensor name='overhead_camera_sensor' type='camera'>
+          <always_on>1</always_on>
+          <update_rate>30</update_rate>
+          <camera>
+            <horizontal_fov>1.047</horizontal_fov>
+            <image>
+              <width>1280</width>
+              <height>720</height>
+              <format>R8G8B8</format>
+            </image>
+            <clip>
+              <near>0.1</near>
+              <far>10.0</far>
+            </clip>
+          </camera>
+          <plugin name='overhead_camera_plugin' filename='libgazebo_ros_camera.so'>
+            <frame_name>overhead_camera_link</frame_name>
+            <camera_name>overhead_camera</camera_name>
+            <image_topic_name>/overhead_camera/image_raw</image_topic_name>
+            <camera_info_topic_name>/overhead_camera/camera_info</camera_info_topic_name>
+          </plugin>
+        </sensor>
+      </link>
+    </model>
+
+    <!-- Containers on the ground (left/right of table) -->
+    <model name='bin_left'>
+      <static>1</static>
+      <link name='link'>
+        <!-- base -->
+        <visual name='base'>
+          <geometry><box><size>0.25 0.25 0.02</size></box></geometry>
+          <material><diffuse>0.8 0.2 0.2 1</diffuse></material>
+          <pose>0 0 0.01 0 0 0</pose>
+        </visual>
+        <collision name='base'>
+          <geometry><box><size>0.25 0.25 0.02</size></box></geometry>
+          <pose>0 0 0.01 0 0 0</pose>
+        </collision>
+        <!-- walls -->
+        <visual name='wall_n'>
+          <geometry><box><size>0.25 0.02 0.10</size></box></geometry>
+          <pose>0 0.115 0.06 0 0 0</pose>
+        </visual>
+        <visual name='wall_s'>
+          <geometry><box><size>0.25 0.02 0.10</size></box></geometry>
+          <pose>0 -0.115 0.06 0 0 0</pose>
+        </visual>
+        <visual name='wall_e'>
+          <geometry><box><size>0.02 0.25 0.10</size></box></geometry>
+          <pose>0.115 0 0.06 0 0 0</pose>
+        </visual>
+        <visual name='wall_w'>
+          <geometry><box><size>0.02 0.25 0.10</size></box></geometry>
+          <pose>-0.115 0 0.06 0 0 0</pose>
+        </visual>
+        <collision name='wall_n'>
+          <geometry><box><size>0.25 0.02 0.10</size></box></geometry>
+          <pose>0 0.115 0.06 0 0 0</pose>
+        </collision>
+        <collision name='wall_s'>
+          <geometry><box><size>0.25 0.02 0.10</size></box></geometry>
+          <pose>0 -0.115 0.06 0 0 0</pose>
+        </collision>
+        <collision name='wall_e'>
+          <geometry><box><size>0.02 0.25 0.10</size></box></geometry>
+          <pose>0.115 0 0.06 0 0 0</pose>
+        </collision>
+        <collision name='wall_w'>
+          <geometry><box><size>0.02 0.25 0.10</size></box></geometry>
+          <pose>-0.115 0 0.06 0 0 0</pose>
+        </collision>
+      </link>
+      <pose>1.1 0.35 0.775 0 0 0</pose>
+    </model>
+    <model name='bin_right'>
+      <static>1</static>
+      <link name='link'>
+        <!-- base -->
+        <visual name='base'>
+          <geometry><box><size>0.25 0.25 0.02</size></box></geometry>
+          <material><diffuse>0.2 0.2 0.8 1</diffuse></material>
+          <pose>0 0 0.01 0 0 0</pose>
+        </visual>
+        <collision name='base'>
+          <geometry><box><size>0.25 0.25 0.02</size></box></geometry>
+          <pose>0 0 0.01 0 0 0</pose>
+        </collision>
+        <!-- walls -->
+        <visual name='wall_n'>
+          <geometry><box><size>0.25 0.02 0.10</size></box></geometry>
+          <pose>0 0.115 0.06 0 0 0</pose>
+        </visual>
+        <visual name='wall_s'>
+          <geometry><box><size>0.25 0.02 0.10</size></box></geometry>
+          <pose>0 -0.115 0.06 0 0 0</pose>
+        </visual>
+        <visual name='wall_e'>
+          <geometry><box><size>0.02 0.25 0.10</size></box></geometry>
+          <pose>0.115 0 0.06 0 0 0</pose>
+        </visual>
+        <visual name='wall_w'>
+          <geometry><box><size>0.02 0.25 0.10</size></box></geometry>
+          <pose>-0.115 0 0.06 0 0 0</pose>
+        </visual>
+        <collision name='wall_n'>
+          <geometry><box><size>0.25 0.02 0.10</size></box></geometry>
+          <pose>0 0.115 0.06 0 0 0</pose>
+        </collision>
+        <collision name='wall_s'>
+          <geometry><box><size>0.25 0.02 0.10</size></box></geometry>
+          <pose>0 -0.115 0.06 0 0 0</pose>
+        </collision>
+        <collision name='wall_e'>
+          <geometry><box><size>0.02 0.25 0.10</size></box></geometry>
+          <pose>0.115 0 0.06 0 0 0</pose>
+        </collision>
+        <collision name='wall_w'>
+          <geometry><box><size>0.02 0.25 0.10</size></box></geometry>
+          <pose>-0.115 0 0.06 0 0 0</pose>
+        </collision>
+      </link>
+      <pose>1.1 -0.35 0.775 0 0 0</pose>
+    </model>
+
+    <!-- Cubes on the table -->
+    <model name='cube_1'>
+      <static>0</static>
+      <link name='link'>
+        <visual name='visual'>
+          <geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+          <material><diffuse>0.9 0.8 0.1 1</diffuse></material>
+        </visual>
+        <collision name='collision'>
+          <geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+        </collision>
+      </link>
+      <pose>1.05 0.2 0.80 0 0 0</pose>
+    </model>
+    <model name='cube_2'>
+      <static>0</static>
+      <link name='link'>
+        <visual name='visual'>
+          <geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+          <material><diffuse>0.8 0.2 0.2 1</diffuse></material>
+        </visual>
+        <collision name='collision'>
+          <geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+        </collision>
+      </link>
+      <pose>1.15 -0.1 0.80 0 0 0</pose>
+    </model>
+    <model name='cube_3'>
+      <static>0</static>
+      <link name='link'>
+        <visual name='visual'>
+          <geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+          <material><diffuse>0.1 0.8 0.3 1</diffuse></material>
+        </visual>
+        <collision name='collision'>
+          <geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+        </collision>
+      </link>
+      <pose>1.25 0.1 0.80 0 0 0</pose>
+    </model>
+  </world>
+</sdf>
