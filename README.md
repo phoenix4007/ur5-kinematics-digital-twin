@@ -1,6 +1,6 @@
 # UR5 Kinematics and a Camera-Driven Digital Twin (ROS 2 + Gazebo)
 
-Two pieces of work on a simulated UR5 arm with a Robotiq 2F-85 gripper, built with ROS 2 Humble, MoveIt 2 and Gazebo Classic. They were the groundwork for my final-year project on [vision-language-action control of a UR5](https://github.com/phoenix4007/UR5).
+Two pieces of work on a simulated UR5 arm with a Robotiq 2F-85 gripper, built with ROS 2 Humble, MoveIt 2 and Gazebo Classic. They were the groundwork for my final-year project on [vision-language-action control of a UR5](https://github.com/phoenix4007/ur5-smolvla).
 
 1. **Forward and inverse kinematics:**
    - forward kinematics written from the UR5's Denavit–Hartenberg parameters and cross-checked against MoveIt's FK service
